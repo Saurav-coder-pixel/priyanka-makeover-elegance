@@ -294,7 +294,12 @@ const Services = () => {
                 Contact Us on WhatsApp
               </a>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10">
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="bg-transparent border-primary-foreground/60 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
+            >
               <Link to="/contact#book-appointment">Book an Appointment</Link>
             </Button>
           </div>
