@@ -7,7 +7,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Checkbox } from "@/components/ui/checkbox";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { Phone, MapPin, Clock, Instagram, MessageCircle, X, ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
+import { Phone, MapPin, Clock, Instagram, Youtube, MessageCircle, X, ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
+import { SOCIAL_LINKS } from "@/data/social";
 
 // Salon images
 import salonStorefront from "@/assets/salon/storefront.webp";
@@ -46,7 +47,7 @@ const Contact = () => {
 
   useEffect(() => {
     if (location.hash === '#book-appointment' && bookingRef.current) {
-      bookingRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      bookingRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
       // focus first input inside booking form for convenience
       const firstInput = bookingRef.current.querySelector('input');
       if (firstInput) (firstInput as HTMLInputElement).focus();
@@ -231,23 +232,40 @@ Please confirm my booking. Thank you!`;
                     <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
                       <Instagram className="h-5 w-5 text-primary" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <h3 className="font-semibold text-foreground mb-1">Instagram</h3>
+                      {SOCIAL_LINKS.instagram.map((item) => (
+                        <a
+                          key={item.id}
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={item.ariaLabel}
+                          className="text-muted-foreground hover:text-primary transition-colors block break-all sm:break-words"
+                        >
+                          {item.handle}
+                        </a>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* YouTube */}
+                <Card>
+                  <CardContent className="flex items-start gap-4 p-6">
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                      <Youtube className="h-5 w-5 text-primary" />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="font-semibold text-foreground mb-1">YouTube</h3>
                       <a
-                        href="https://www.instagram.com/priyanka__makeover____/"
+                        href={SOCIAL_LINKS.youtube.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-muted-foreground hover:text-primary transition-colors block"
+                        aria-label={SOCIAL_LINKS.youtube.ariaLabel}
+                        className="text-muted-foreground hover:text-primary transition-colors block break-words"
                       >
-                        @priyanka__makeover____
-                      </a>
-                      <a
-                        href="https://instagram.com/priyanka_beauty_parl"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-muted-foreground hover:text-primary transition-colors block"
-                      >
-                        @priyanka_beauty_parl
+                        {SOCIAL_LINKS.youtube.displayName}
                       </a>
                     </div>
                   </CardContent>

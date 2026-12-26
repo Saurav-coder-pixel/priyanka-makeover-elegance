@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Sparkles, Heart, Scissors, Hand, Footprints, Building2 } from "lucide-react";
+import { SOCIAL_LINKS } from "@/data/social";
 import bridal1 from "@/assets/gallery/bridal-1.webp";
 import bridal2 from "@/assets/gallery/bridal-2.webp";
 import partyMakeup from "@/assets/gallery/party-makeup.webp";
@@ -158,25 +159,32 @@ const Gallery = () => {
           {/* Info */}
           <div className="mt-12 text-center">
             <div className="bg-secondary/50 rounded-xl p-6 max-w-2xl mx-auto">
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground break-words">
                 📸 These are placeholder images. Follow us on Instagram{' '}
-                <a 
-                  href="https://www.instagram.com/priyanka__makeover____/" 
-                  target="_blank" 
+                {SOCIAL_LINKS.instagram.map((item, idx) => (
+                  <span key={item.id}>
+                    {idx > 0 && ' and '}
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={item.ariaLabel}
+                      className="text-primary font-medium hover:underline break-all sm:break-words"
+                    >
+                      {item.handle}
+                    </a>
+                  </span>
+                ))}
+                {' or subscribe on YouTube '}
+                <a
+                  href={SOCIAL_LINKS.youtube.url}
+                  target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary font-medium hover:underline"
+                  aria-label={SOCIAL_LINKS.youtube.ariaLabel}
+                  className="text-primary font-medium hover:underline break-words"
                 >
-                  @priyanka__makeover____
+                  {SOCIAL_LINKS.youtube.displayName}
                 </a>
-                {' and '}
-                <a 
-                  href="https://instagram.com/priyanka_beauty_parl" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-primary font-medium hover:underline"
-                >
-                  @priyanka_beauty_parl
-                </a> 
                 {' '}
                 for our latest work!
               </p>

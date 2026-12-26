@@ -158,7 +158,7 @@ const Services = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {servicesData.map((category) => (
-              <Card key={category.id} id={category.id} className="overflow-hidden scroll-mt-28">
+              <Card key={category.id} id={category.id} className="overflow-hidden pm-anchor-target">
                 <CardHeader className="bg-secondary/30">
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
@@ -168,13 +168,13 @@ const Services = () => {
                       <CardTitle className="text-xl text-primary">{category.title}</CardTitle>
                       <CardDescription>{category.description}</CardDescription>
                       {category.id === "bridal-makeup" && (
-                        <div id="party-makeup" className="mt-3 scroll-mt-28">
+                        <div id="party-makeup" className="mt-3 pm-anchor-target">
                           <h4 className="text-sm font-semibold text-foreground">Party Makeup in Manesar</h4>
                           <p className="mt-1 text-sm text-muted-foreground">Polished makeup for celebrations and evening events, with styling tailored to your look.</p>
                         </div>
                       )}
                       {category.id === "hair-styling" && (
-                        <div id="hair-treatments" className="mt-3 scroll-mt-28">
+                        <div id="hair-treatments" className="mt-3 pm-anchor-target">
                           <h4 className="text-sm font-semibold text-foreground">Hair Treatments in Manesar</h4>
                           <p className="mt-1 text-sm text-muted-foreground">Choose from hair spa, keratin, smoothening, and other treatments for your hair-care routine.</p>
                         </div>
@@ -294,7 +294,12 @@ const Services = () => {
                 Contact Us on WhatsApp
               </a>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10">
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="bg-transparent border-primary-foreground/60 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
+            >
               <Link to="/contact#book-appointment">Book an Appointment</Link>
             </Button>
           </div>

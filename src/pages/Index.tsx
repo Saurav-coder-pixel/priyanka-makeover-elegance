@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
+import { Youtube } from "lucide-react";
+import { SOCIAL_LINKS } from "@/data/social";
 import heroPortrait from "@/assets/hero-portrait.webp";
 import bridal1 from "@/assets/transformations/bridal-1.webp";
 import bridal2 from "@/assets/transformations/bridal-2.webp";
@@ -656,9 +658,39 @@ const VisitSection = () => (
             </div>
             <div className="pm-contact-line">
               <span className="pm-ci">📸</span>
-              <div>
+              <div style={{ minWidth: 0 }}>
                 <strong>Instagram</strong>
-                <a href="https://www.instagram.com/priyanka__makeover____/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--pm-rose-deep)" }}>@priyanka__makeover____</a>
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.2rem" }}>
+                  {SOCIAL_LINKS.instagram.map((item) => (
+                    <a
+                      key={item.id}
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={item.ariaLabel}
+                      style={{ color: "var(--pm-rose-deep)", overflowWrap: "anywhere" }}
+                    >
+                      {item.handle}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="pm-contact-line">
+              <span className="pm-ci" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+                <Youtube size={18} aria-hidden="true" />
+              </span>
+              <div style={{ minWidth: 0 }}>
+                <strong>YouTube</strong>
+                <a
+                  href={SOCIAL_LINKS.youtube.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={SOCIAL_LINKS.youtube.ariaLabel}
+                  style={{ color: "var(--pm-rose-deep)", overflowWrap: "anywhere", display: "block" }}
+                >
+                  {SOCIAL_LINKS.youtube.displayName}
+                </a>
               </div>
             </div>
           </div>

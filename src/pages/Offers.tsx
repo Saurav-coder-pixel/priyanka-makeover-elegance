@@ -6,7 +6,7 @@ const Offers = () => {
   return (
     <div className="min-h-screen bg-[var(--pm-cream)]">
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 pm-bg-plum overflow-hidden">
+      <section className="relative py-20 pm-bg-plum overflow-hidden">
         {/* Abstract background elements */}
         <div className="absolute top-0 right-0 w-64 h-64 bg-[var(--pm-rose-deep)] rounded-full opacity-20 blur-3xl -translate-y-1/2 translate-x-1/3"></div>
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-[var(--pm-gold)] rounded-full opacity-10 blur-3xl translate-y-1/3 -translate-x-1/4"></div>

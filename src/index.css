@@ -34,6 +34,9 @@
   --pm-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   --pm-sans: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
+  /* Navbar height (measured at runtime by Navbar when unscrolled) */
+  --navbar-height: 90px;
+
   /* Rhythm */
   --pm-radius: 4px;
   --pm-radius-lg: 10px;
@@ -124,6 +127,34 @@
 }
 
 /* ── Utility classes ── */
+@media (max-width: 768px) {
+  :root {
+    --navbar-height: 92px;
+  }
+}
+
+.pm-page-offset {
+  padding-top: var(--navbar-height);
+}
+
+.pm-page-offset > div > section:first-child {
+  padding-top: 2.25rem;
+  padding-bottom: 2.25rem;
+}
+
+@media (min-width: 768px) {
+  .pm-page-offset > div > section:first-child {
+    padding-top: 2.75rem;
+    padding-bottom: 2.75rem;
+  }
+}
+
+section[id],
+.pm-anchor-target,
+#book-appointment {
+  scroll-margin-top: calc(var(--navbar-height) + 16px);
+}
+
 .pm-section { padding: 7rem 0; position: relative; }
 .pm-section-sm { padding: 4.5rem 0; }
 

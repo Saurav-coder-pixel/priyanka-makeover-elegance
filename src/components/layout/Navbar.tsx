@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { CalendarDays, Menu, X } from "lucide-react";
 import logo from "@/assets/logo.webp";
@@ -16,10 +16,37 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const headerRef = useRef<HTMLElement>(null);
+  const scrolledRef = useRef(scrolled);
+  scrolledRef.current = scrolled;
 
   const isActive = (path: string) => location.pathname === path;
   const isHomePage = location.pathname === "/";
   const isSolid = scrolled || isOpen || !isHomePage;
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+
+    const updateNavbarHeight = () => {
+      if (scrolledRef.current) return;
+      const height = Math.ceil(header.getBoundingClientRect().height);
+      if (height > 0) {
+        document.documentElement.style.setProperty("--navbar-height", `${height}px`);
+      }
+    };
+
+    updateNavbarHeight();
+
+    const resizeObserver = new ResizeObserver(updateNavbarHeight);
+    resizeObserver.observe(header);
+    window.addEventListener("resize", updateNavbarHeight);
+
+    return () => {
+      resizeObserver.disconnect();
+      window.removeEventListener("resize", updateNavbarHeight);
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
@@ -39,6 +66,7 @@ const Navbar = () => {
   return (
     <>
       <header
+        ref={headerRef}
         style={{
           position: "fixed",
           top: 0, left: 0, right: 0,
