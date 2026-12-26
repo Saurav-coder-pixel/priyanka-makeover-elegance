@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { Instagram } from "lucide-react";
+import { Instagram, Youtube } from "lucide-react";
+import { ALL_SOCIAL_LINKS } from "@/data/social";
 import logo from "@/assets/logo.webp";
 
 const Footer = () => {
@@ -83,17 +84,15 @@ const Footer = () => {
               and complete beauty services in Manesar, Gurugram.
             </p>
             {/* Social */}
-            <div style={{ display: "flex", gap: "0.9rem", marginTop: "1.25rem" }}>
-              {[
-                { href: "https://www.instagram.com/priyanka__makeover____/", label: "IG" },
-                { href: "https://instagram.com/priyanka_beauty_parl", label: "IG2" },
-              ].map(({ href, label }) => (
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.9rem", marginTop: "1.25rem" }}>
+              {ALL_SOCIAL_LINKS.map((social) => (
                 <a
-                  key={label}
-                  href={href}
+                  key={social.id}
+                  href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Instagram"
+                  aria-label={social.ariaLabel}
+                  title={social.ariaLabel}
                   style={{
                     width: 40, height: 40,
                     border: "1px solid rgba(255,255,255,0.2)",
@@ -115,7 +114,7 @@ const Footer = () => {
                     e.currentTarget.style.color = "rgba(255,255,255,0.75)";
                   }}
                 >
-                  <Instagram size={15} />
+                  {social.platform === "youtube" ? <Youtube size={16} /> : <Instagram size={15} />}
                 </a>
               ))}
             </div>
