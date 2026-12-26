@@ -36,26 +36,26 @@ const galleryData = {
 };
 
 const galleryImages = [
-  { id: 1, category: "bridal", title: "Bridal Makeup 1", alt: "Bridal makeup by Priyanka Makeover in Manesar", image: bridal1 },
+  { id: 1, category: "bridal", title: "Bridal Makeup 1", alt: "Bridal makeup by Priyanka Makeover in Gurgaon", image: bridal1 },
   { id: 2, category: "bridal", title: "Bridal Makeup 2", alt: "Bridal beauty look created at Priyanka Makeover", image: bridal2 },
   { id: 3, category: "bridal", title: "Party Makeup", alt: "Party makeup look by Priyanka Makeover", image: partyMakeup },
-  { id: 4, category: "facial", title: "Facial Treatment", alt: "Beauty facial service at Priyanka Makeover Manesar", image: facialTreatment },
+  { id: 4, category: "facial", title: "Facial Treatment", alt: "Beauty facial service at Priyanka Makeover Gurgaon", image: facialTreatment },
   { id: 5, category: "hair", title: "Hair Styling", alt: "Occasion hair styling at Priyanka Makeover", image: hairStyling },
-  { id: 6, category: "hair", title: "Hair Treatment", alt: "Hair treatment service at Priyanka Makeover in Manesar", image: hairTreatment },
+  { id: 6, category: "hair", title: "Hair Treatment", alt: "Hair treatment service at Priyanka Makeover in Gurgaon", image: hairTreatment },
   { id: 7, category: "hair", title: "Hair Color", alt: "Hair colour service at Priyanka Makeover", image: hairColor },
   { id: 8, category: "nails", title: "Nail Art", alt: "Nail art created at Priyanka Makeover", image: nailArt },
-  { id: 9, category: "nails", title: "Manicure", alt: "Manicure service at Priyanka Makeover in Manesar", image: manicure },
+  { id: 9, category: "nails", title: "Manicure", alt: "Manicure service at Priyanka Makeover in Gurgaon", image: manicure },
   { id: 10, category: "bridal", title: "Engagement Makeup", alt: "Engagement makeup look by Priyanka Makeover", image: engagementMakeup },
   { id: 11, category: "facial", title: "Gold Facial", alt: "Gold facial treatment at Priyanka Makeover", image: goldFacial },
-  { id: 12, category: "nails", title: "Pedicure", alt: "Pedicure service at Priyanka Makeover in Manesar", image: pedicure },
+  { id: 12, category: "nails", title: "Pedicure", alt: "Pedicure service at Priyanka Makeover in Gurgaon", image: pedicure },
   { id: 13, category: "hair", title: "Hair Smoothing", alt: "Hair smoothening treatment at Priyanka Makeover", image: hairSmoothing },
-  { id: 14, category: "body", title: "Waxing", alt: "Waxing service at Priyanka Makeover in Manesar", image: waxing },
+  { id: 14, category: "body", title: "Waxing", alt: "Waxing service at Priyanka Makeover in Gurgaon", image: waxing },
   { id: 15, category: "bridal", title: "Bridal Elegance Makeover", alt: "Bridal elegance makeover at Priyanka Makeover", image: makeup2 },
   { id: 16, category: "bridal", title: "Radiant Beauty Transformation", alt: "Radiant beauty transformation at Priyanka Makeover", image: makeup3 },
-  { id: 17, category: "salon", title: "Salon Storefront & Entrance", alt: "Priyanka Makeover entrance in Sector 1B, Manesar", image: salonStorefront },
+  { id: 17, category: "salon", title: "Salon Storefront & Entrance", alt: "Priyanka Makeover entrance in Sector 1B, Gurgaon", image: salonStorefront },
   { id: 18, category: "salon", title: "Styling Station & Interior", alt: "Styling station inside Priyanka Makeover", image: salonInterior1 },
   { id: 19, category: "salon", title: "Beauty Products & Tools", alt: "Beauty products and tools at Priyanka Makeover", image: salonInterior2 },
-  { id: 20, category: "salon", title: "Beauty Treatment Area", alt: "Beauty treatment area at Priyanka Makeover in Manesar", image: salonInterior3 },
+  { id: 20, category: "salon", title: "Beauty Treatment Area", alt: "Beauty treatment area at Priyanka Makeover in Gurgaon", image: salonInterior3 },
   { id: 21, category: "salon", title: "Client Waiting Lounge", alt: "Waiting area at Priyanka Makeover salon", image: salonInterior4 },
 ];
 
@@ -63,8 +63,8 @@ const Gallery = () => {
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState("all");
 
-  const filteredImages = activeTab === "all" 
-    ? galleryImages 
+  const filteredImages = activeTab === "all"
+    ? galleryImages
     : galleryImages.filter(img => img.category === activeTab);
 
   return (
@@ -111,8 +111,8 @@ const Gallery = () => {
                       >
                         {/* Image or Placeholder */}
                         {image.image ? (
-                          <img 
-                            src={image.image} 
+                          <img
+                            src={image.image}
                             alt={image.alt}
                             className="absolute inset-0 w-full h-full object-cover"
                           />
@@ -135,8 +135,8 @@ const Gallery = () => {
                     </DialogTrigger>
                     <DialogContent className="max-w-3xl p-0 overflow-hidden">
                       {image.image ? (
-                        <img 
-                          src={image.image} 
+                        <img
+                          src={image.image}
                           alt={image.alt}
                           className="w-full h-auto max-h-[80vh] object-contain"
                         />

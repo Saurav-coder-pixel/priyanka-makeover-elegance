@@ -8,7 +8,7 @@ const servicesData = [
   {
     id: "bridal-makeup",
     icon: Sparkles,
-    title: "Bridal Makeup in Manesar",
+    title: "Bridal Makeup in Gurgaon",
     description: "Wedding-day makeup, engagement looks, HD and airbrush options, skin preparation, and draping, tailored to your occasion.",
     services: [
       { name: "Party Makeup", price: "₹1,099" },
@@ -26,7 +26,7 @@ const servicesData = [
     id: "facial-skincare",
     icon: Heart,
     title: "Facial & Skincare Services",
-    description: "Facial and skincare services in Manesar, from cleanups and de-tan care to hydrating and glow facials.",
+    description: "Facial and skincare services in Gurgaon, from cleanups and de-tan care to hydrating and glow facials.",
     services: [
       { name: "Cleanup", price: "₹149" },
       { name: "Fruit Facial", price: "₹249" },
@@ -52,7 +52,7 @@ const servicesData = [
     id: "hair-styling",
     icon: Scissors,
     title: "Hair Styling",
-    description: "Hair styling in Manesar, from everyday cuts to occasion-ready looks.",
+    description: "Hair styling in Gurgaon, from everyday cuts to occasion-ready looks.",
     services: [
       { name: "Front Trim", price: "₹49" },
       { name: "U/V Cut", price: "₹99" },
@@ -75,7 +75,7 @@ const servicesData = [
     id: "waxing",
     icon: Leaf,
     title: "Waxing",
-    description: "Waxing services in Manesar using gentle techniques for face and body care.",
+    description: "Waxing services in Gurgaon using gentle techniques for face and body care.",
     services: [
       { name: "Upper Lips", price: "₹29" },
       { name: "Chin", price: "₹29" },
@@ -101,7 +101,7 @@ const servicesData = [
     id: "nail-services",
     icon: Hand,
     title: "Nail Services",
-    description: "Nail services in Manesar, including nail care, polish, gel applications, extensions, and nail art.",
+    description: "Nail services in Gurgaon, including nail care, polish, gel applications, extensions, and nail art.",
     services: [
       { name: "Nail Cutting & Filing", price: "₹49" },
       { name: "Nail Paint", price: "₹99" },
@@ -115,7 +115,7 @@ const servicesData = [
     id: "manicure-pedicure",
     icon: Footprints,
     title: "Manicure & Pedicure",
-    description: "Manicure and pedicure services in Manesar for considered hand and foot care.",
+    description: "Manicure and pedicure services in Gurgaon for considered hand and foot care.",
     services: [
       { name: "Manicure (Normal)", price: "₹149" },
       { name: "Manicure (Pro)", price: "₹299" },
@@ -144,10 +144,10 @@ const Services = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary mb-6">
-              Beauty Services in Manesar
+              Beauty Services in Gurgaon
             </h1>
             <p className="text-lg text-muted-foreground">
-              Discover makeup, skincare, hair, waxing, and nail services at Priyanka Makeover in Manesar, Gurugram.
+              Discover makeup, skincare, hair, waxing, and nail services at Priyanka Makeover in Gurgaon.
             </p>
           </div>
         </div>
@@ -169,13 +169,13 @@ const Services = () => {
                       <CardDescription>{category.description}</CardDescription>
                       {category.id === "bridal-makeup" && (
                         <div id="party-makeup" className="mt-3 pm-anchor-target">
-                          <h4 className="text-sm font-semibold text-foreground">Party Makeup in Manesar</h4>
+                          <h4 className="text-sm font-semibold text-foreground">Party Makeup in Gurgaon</h4>
                           <p className="mt-1 text-sm text-muted-foreground">Polished makeup for celebrations and evening events, with styling tailored to your look.</p>
                         </div>
                       )}
                       {category.id === "hair-styling" && (
                         <div id="hair-treatments" className="mt-3 pm-anchor-target">
-                          <h4 className="text-sm font-semibold text-foreground">Hair Treatments in Manesar</h4>
+                          <h4 className="text-sm font-semibold text-foreground">Hair Treatments in Gurgaon</h4>
                           <p className="mt-1 text-sm text-muted-foreground">Choose from hair spa, keratin, smoothening, and other treatments for your hair-care routine.</p>
                         </div>
                       )}

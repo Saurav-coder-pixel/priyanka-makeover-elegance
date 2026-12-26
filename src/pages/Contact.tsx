@@ -18,10 +18,10 @@ import salonInterior3 from "@/assets/salon/interior-3.webp";
 import salonInterior4 from "@/assets/salon/interior-4.webp";
 
 const salonImages = [
-  { src: salonStorefront, alt: "Priyanka Makeover entrance in Sector 1B, Manesar" },
+  { src: salonStorefront, alt: "Priyanka Makeover entrance in Sector 1B, Gurgaon" },
   { src: salonInterior1, alt: "Styling station inside Priyanka Makeover" },
   { src: salonInterior2, alt: "Beauty products and tools at Priyanka Makeover" },
-  { src: salonInterior3, alt: "Beauty treatment area at Priyanka Makeover in Manesar" },
+  { src: salonInterior3, alt: "Beauty treatment area at Priyanka Makeover in Gurgaon" },
   { src: salonInterior4, alt: "Waiting area at Priyanka Makeover salon" },
 ];
 
@@ -37,6 +37,11 @@ const Contact = () => {
   // phone validation state (must be exactly 10 digits)
   const [phoneError, setPhoneError] = useState<string | null>(null);
   const isPhoneValid = /^\d{10}$/.test(formData.phone);
+  // time validation state (must be between 09:00 and 18:00)
+  const MIN_TIME = "09:00";
+  const MAX_TIME = "18:00";
+  const [timeError, setTimeError] = useState<string | null>(null);
+  const isTimeValid = formData.time >= MIN_TIME && formData.time <= MAX_TIME;
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const servicesRef = useRef<HTMLDivElement | null>(null);
@@ -127,12 +132,16 @@ const Contact = () => {
       setPhoneError('Phone number must be exactly 10 digits');
       return;
     }
+    if (formData.time < MIN_TIME || formData.time > MAX_TIME) {
+      setTimeError('Please select a time between 9:00 AM and 6:00 PM');
+      return;
+    }
     let selectedServices = "Not specified";
     if (formData.services.length > 0) {
       const list = formData.services.map((s) => (s === "Other" ? (formData.otherService || "Other") : s));
       selectedServices = list.join(", ");
     }
-    
+
     const message = `Hi! I would like to book an appointment at Priyanka Makeover.
 
 Name: ${formData.name}
@@ -157,7 +166,7 @@ Please confirm my booking. Thank you!`;
               Contact Us
             </h1>
             <p className="text-lg text-muted-foreground">
-              Book your appointment or visit us at our salon in Manesar, Gurugram
+              Book your appointment or visit us at our salon in Gurgaon
             </p>
           </div>
         </div>
@@ -415,14 +424,30 @@ Please confirm my booking. Thank you!`;
                         <Input
                           id="time"
                           type="time"
+                          min={MIN_TIME}
+                          max={MAX_TIME}
+                          aria-invalid={!!timeError}
                           value={formData.time}
-                          onChange={(e) => setFormData({ ...formData, time: e.target.value })}
+                          onChange={(e) => {
+                            const value = e.target.value;
+                            setFormData({ ...formData, time: value });
+                            if (!value || (value >= MIN_TIME && value <= MAX_TIME)) {
+                              setTimeError(null);
+                            } else {
+                              setTimeError('Please select a time between 9:00 AM and 6:00 PM');
+                            }
+                          }}
                           required
                         />
+                        {timeError ? (
+                          <p className="text-sm text-destructive mt-1">{timeError}</p>
+                        ) : (
+                          <p className="text-xs text-muted-foreground">Available: 9:00 AM – 6:00 PM</p>
+                        )}
                       </div>
                     </div>
 
-                    <Button type="submit" className={`w-full ${!isPhoneValid ? 'opacity-50 cursor-not-allowed' : ''}`} size="lg" disabled={!isPhoneValid}>
+                    <Button type="submit" className={`w-full ${!isPhoneValid || !isTimeValid ? 'opacity-50 cursor-not-allowed' : ''}`} size="lg" disabled={!isPhoneValid || !isTimeValid}>
                       <MessageCircle className="mr-2 h-5 w-5" />
                       Book via WhatsApp
                     </Button>
@@ -467,14 +492,14 @@ Please confirm my booking. Thank you!`;
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {salonImages.map((image, index) => (
-              <div 
+              <div
                 key={index}
                 className="aspect-[3/4] rounded-xl overflow-hidden cursor-pointer"
                 onClick={() => openLightbox(index)}
               >
-                <img 
-                  src={image.src} 
-                  alt={image.alt} 
+                <img
+                  src={image.src}
+                  alt={image.alt}
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                 />
               </div>

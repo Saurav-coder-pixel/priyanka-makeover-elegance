@@ -51,6 +51,11 @@ const BookingModal = ({ children, autoOpen = false }: BookingModalProps) => {
   // validation state for phone number (must be exactly 10 digits)
   const [phoneError, setPhoneError] = useState<string | null>(null);
   const isPhoneValid = /^\d{10}$/.test(formData.phone);
+  // validation state for preferred time (must be between 09:00 and 18:00 when set)
+  const MIN_TIME = "09:00";
+  const MAX_TIME = "18:00";
+  const [timeError, setTimeError] = useState<string | null>(null);
+  const isTimeValid = !formData.time || (formData.time >= MIN_TIME && formData.time <= MAX_TIME);
 
   useEffect(() => {
     if (autoOpen) {
@@ -194,9 +199,25 @@ Please confirm my booking. Thank you!`;
               <Input
                 id="modal-time"
                 type="time"
+                min={MIN_TIME}
+                max={MAX_TIME}
+                aria-invalid={!!timeError}
                 value={formData.time}
-                onChange={(e) => setFormData({ ...formData, time: e.target.value })}
+                onChange={(e) => {
+                  const value = e.target.value;
+                  setFormData({ ...formData, time: value });
+                  if (!value || (value >= MIN_TIME && value <= MAX_TIME)) {
+                    setTimeError(null);
+                  } else {
+                    setTimeError('Please select a time between 9:00 AM and 6:00 PM');
+                  }
+                }}
               />
+              {timeError ? (
+                <p className="text-sm text-destructive mt-1">{timeError}</p>
+              ) : (
+                <p className="text-xs text-muted-foreground">Available: 9:00 AM – 6:00 PM</p>
+              )}
             </div>
           </div>
 
@@ -212,11 +233,15 @@ Please confirm my booking. Thank you!`;
           <Button
             size="lg"
             variant="outline"
-            className={`w-full gap-3 text-base border-primary/30 hover:bg-primary/5 ${!isPhoneValid ? 'opacity-50 cursor-not-allowed' : ''}`}
-            disabled={!isPhoneValid}
+            className={`w-full gap-3 text-base border-primary/30 hover:bg-primary/5 ${!isPhoneValid || !isTimeValid ? 'opacity-50 cursor-not-allowed' : ''}`}
+            disabled={!isPhoneValid || !isTimeValid}
             onClick={() => {
               if (!isPhoneValid) {
                 setPhoneError('Phone number must be exactly 10 digits');
+                return;
+              }
+              if (!isTimeValid) {
+                setTimeError('Please select a time between 9:00 AM and 6:00 PM');
                 return;
               }
               const url = `https://wa.me/919650061103?text=${getWhatsAppMessage()}`;

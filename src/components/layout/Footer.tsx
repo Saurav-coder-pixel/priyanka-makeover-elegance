@@ -81,7 +81,7 @@ const Footer = () => {
             </div>
             <p style={{ fontSize: "0.92rem", color: "rgba(255,255,255,0.6)", maxWidth: "30ch", lineHeight: 1.7 }}>
               Your trusted destination for premium bridal makeup, facials, hair treatments,
-              and complete beauty services in Manesar, Gurugram.
+              and complete beauty services in Gurgaon.
             </p>
             {/* Social */}
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.9rem", marginTop: "1.25rem" }}>

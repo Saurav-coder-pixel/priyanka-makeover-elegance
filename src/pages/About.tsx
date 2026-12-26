@@ -70,7 +70,7 @@ const About = () => {
             About Priyanka Makeover
           </h1>
           <p className="text-lg text-muted-foreground">
-            Your trusted destination for premium beauty services in Manesar, Gurugram
+            Your trusted destination for premium beauty services in Gurgaon
           </p>
         </div>
       </div>
@@ -93,7 +93,7 @@ const About = () => {
             </h2>
             <div className="space-y-4 text-muted-foreground">
               <p>
-                Welcome to <strong className="text-foreground">Priyanka Makeover</strong>, where beauty meets expertise. Located in the heart of Manesar, Gurugram, we have been dedicated to enhancing the natural beauty of our clients for years.
+                Welcome to <strong className="text-foreground">Priyanka Makeover</strong>, where beauty meets expertise. Located in the heart of Gurgaon, we have been dedicated to enhancing the natural beauty of our clients for years.
               </p>
               <p>
                 Our journey began with a simple passion - to help every woman feel confident and beautiful. Today, we offer a comprehensive range of beauty services, from stunning bridal makeup to rejuvenating facials and expert hair treatments.

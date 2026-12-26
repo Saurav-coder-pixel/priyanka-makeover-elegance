@@ -131,7 +131,7 @@ const HeroSection = () => (
           }}
         >
           Premium bridal makeup, skincare rituals, hair treatments, and
-          complete beauty services in Manesar, Gurugram. Your beauty is our
+          complete beauty services in Manesar, Gurgaon. Your beauty is our
           passion.
         </p>
         <div className="hero-buttons" style={{ display: "flex", flexWrap: "wrap", gap: "1rem", alignItems: "center" }}>
@@ -255,7 +255,7 @@ const ServicesSection = () => {
           </div>
           <div className="reveal reveal-d1">
             <p className="pm-lead">
-              At our beauty salon in Manesar, caring hands, premium-grade products, and personalized attention
+              At our beauty salon in Gurgaon, caring hands, premium-grade products, and personalized attention
               come together for services tailored to your skin, personal style, and occasion.
             </p>
           </div>
@@ -265,8 +265,8 @@ const ServicesSection = () => {
           {/* Left column */}
           <div>
             <div className="pm-menu-group reveal">
-              <h3 id="bridal-makeup"><span style={{ color: "var(--pm-rose)", marginRight: "0.6rem" }}>✿</span> Bridal Makeup in Manesar</h3>
-              <p className="pm-menu-note">Bridal makeup, skin preparation, and draping tailored to your wedding look in Manesar.</p>
+              <h3 id="bridal-makeup"><span style={{ color: "var(--pm-rose)", marginRight: "0.6rem" }}>✿</span> Bridal Makeup in Gurgaon</h3>
+              <p className="pm-menu-note">Bridal makeup, skin preparation, and draping tailored to your wedding look in Gurgaon.</p>
               <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
                 {[
                   { name: "Classic Bridal", desc: "HD makeup, full bridal glam, and long-lasting radiance" },
@@ -282,8 +282,8 @@ const ServicesSection = () => {
             </div>
 
             <div className="pm-menu-group reveal reveal-d1">
-              <h3 id="facial-skincare"><span style={{ color: "var(--pm-rose)", marginRight: "0.6rem" }}>✿</span> Facial and Skincare Services in Manesar</h3>
-              <p className="pm-menu-note">Explore facial and skincare services in Manesar, including hydration, glow, and de-tan rituals.</p>
+              <h3 id="facial-skincare"><span style={{ color: "var(--pm-rose)", marginRight: "0.6rem" }}>✿</span> Facial and Skincare Services in Gurgaon</h3>
+              <p className="pm-menu-note">Explore facial and skincare services in Gurgaon, including hydration, glow, and de-tan rituals.</p>
               <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
                 {[
                   { name: "Korean Glass Skin Ritual", desc: "Deep hydration & luminous glow K-beauty treatment" },
@@ -302,8 +302,8 @@ const ServicesSection = () => {
           {/* Right column */}
           <div>
             <div className="pm-menu-group reveal reveal-d2">
-              <h3 id="hair-styling"><span style={{ color: "var(--pm-rose)", marginRight: "0.6rem" }}>✿</span> Hair Styling &amp; Treatments in Manesar</h3>
-              <p className="pm-menu-note">Hair styling for celebrations, plus hair treatments in Manesar such as spa, keratin, and smoothening.</p>
+              <h3 id="hair-styling"><span style={{ color: "var(--pm-rose)", marginRight: "0.6rem" }}>✿</span> Hair Styling &amp; Treatments in Gurgaon</h3>
+              <p className="pm-menu-note">Hair styling for celebrations, plus hair treatments in Gurgaon such as spa, keratin, and smoothening.</p>
               <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
                 {[
                   { name: "Keratin & Smoothening", desc: "Silky, frizz-free treatments for long-lasting gloss and control" },
@@ -319,8 +319,8 @@ const ServicesSection = () => {
             </div>
 
             <div className="pm-menu-group reveal reveal-d3">
-              <h3 id="waxing-nails"><span style={{ color: "var(--pm-rose)", marginRight: "0.6rem" }}>✿</span> Waxing and Nail Services in Manesar</h3>
-              <p className="pm-menu-note">Waxing and nail services in Manesar, with gentle techniques and care for hands and feet.</p>
+              <h3 id="waxing-nails"><span style={{ color: "var(--pm-rose)", marginRight: "0.6rem" }}>✿</span> Waxing and Nail Services in Gurgaon</h3>
+              <p className="pm-menu-note">Waxing and nail services in Gurgaon, with gentle techniques and care for hands and feet.</p>
               <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
                 {[
                   { name: "Rica & Chocolate Waxing", desc: "Gentle, skin-friendly waxing for effortless, silky smoothness" },
@@ -356,11 +356,11 @@ const ServicesSection = () => {
 // ── Gallery ───────────────────────────────────────────────────────────
 const GallerySection = () => {
   const galleryItems = [
-    { src: bridal1, style: "Bridal", caption: "Classic Bridal Look", alt: "Priyanka Makeover bridal beauty services in Manesar" },
+    { src: bridal1, style: "Bridal", caption: "Classic Bridal Look", alt: "Priyanka Makeover bridal beauty services in Gurgaon" },
     { src: bridal2, style: "Party", caption: "Party Glam Makeup", alt: "Party makeup look created at Priyanka Makeover" },
-    { src: bridal3, style: "Bridal", caption: "Soft Dewy Bridal", alt: "Soft dewy bridal makeup by Priyanka Makeover in Manesar" },
+    { src: bridal3, style: "Bridal", caption: "Soft Dewy Bridal", alt: "Soft dewy bridal makeup by Priyanka Makeover in Gurgaon" },
     { src: makeup2, style: "Bridal", caption: "Traditional Bridal Elegance", alt: "Bridal elegance transformation at Priyanka Makeover" },
-    { src: makeup3, style: "Makeover", caption: "Radiant Beauty Makeover", alt: "Radiant beauty makeover by Priyanka Makeover in Manesar" },
+    { src: makeup3, style: "Makeover", caption: "Radiant Beauty Makeover", alt: "Radiant beauty makeover by Priyanka Makeover in Gurgaon" },
     { src: salonInterior1, style: "Salon", caption: "Our Premium Studio", alt: "Styling station and premium ambience inside Priyanka Makeover" },
   ];
   return (
@@ -739,10 +739,10 @@ const VisitSection = () => (
 const LocalBeautySection = () => (
   <section className="pm-section pm-bg-blush" id="local-beauty">
     <div style={{ maxWidth: "980px", margin: "0 auto", padding: "0 1.5rem", textAlign: "center" }}>
-      <span className="pm-eyebrow pm-eyebrow-center">Serving Manesar &amp; nearby Gurugram</span>
-      <h2 className="pm-h2">Your Local Beauty Destination in Manesar</h2>
+      <span className="pm-eyebrow pm-eyebrow-center">Serving Gurgaon &amp; nearby areas</span>
+      <h2 className="pm-h2">Your Local Beauty Destination in Gurgaon</h2>
       <p className="pm-lead" style={{ margin: "0 auto 1.5rem", maxWidth: "70ch" }}>
-        Priyanka Makeover is a beauty salon in Sector 1B, Manesar, Gurugram, welcoming customers from Manesar and nearby parts of Gurugram. Visit us for bridal and party makeup, facials and skincare, hair styling and treatments, waxing, nail care, manicure, pedicure, and other beauty services.
+        Priyanka Makeover is a beauty salon in Sector 1B, Gurgaon, welcoming customers from across Gurgaon and nearby areas. Visit us for bridal and party makeup, facials and skincare, hair styling and treatments, waxing, nail care, manicure, pedicure, and other beauty services.
       </p>
       <div style={{ display: "flex", justifyContent: "center", gap: "1rem", flexWrap: "wrap" }}>
         <Link to="/services" className="pm-btn pm-btn-primary" style={{ textDecoration: "none" }}>Explore Services</Link>
@@ -811,8 +811,8 @@ const SeasonalOffersBanner = () => (
           </p>
         </div>
         <div className="shrink-0 w-full md:w-auto">
-          <Link 
-            to="/offers" 
+          <Link
+            to="/offers"
             className="pm-btn pm-btn-gold pm-btn-block md:inline-flex md:w-auto"
             style={{ textDecoration: "none" }}
           >
